@@ -15,6 +15,7 @@ use Gsmservice\Gateway\Models\Components\SmsMessage;
 use Gsmservice\Gateway\Models\Components\SmsType;
 use Gsmservice\Gateway\Models\Errors\ErrorResponseThrowable;
 use Gsmservice\Gateway\Models\Errors\SDKException;
+use Gsmservice\Gateway\Utils\Retry\RetryConfigBackoff;
 use SmsZilla\ConfigurationException;
 use SmsZilla\MessageInterface;
 use SmsZilla\SendingError;
@@ -33,6 +34,13 @@ use SmsZilla\SmsMessageModel;
  */
 class SzybkiSmsAdapter extends AbstractAdapter
 {
+
+    /**
+     * Maximum time of retrying after connection errors, in milliseconds.
+     * SDK default is 1 hour. Keep it below the HTTP timeout (60 s), so a request
+     * that timed out is not repeated and the message is not sent twice.
+     */
+    private const RETRY_MAX_ELAPSED_MS = 10000;
 
     protected $params = [
         'token' => null,
@@ -99,7 +107,10 @@ class SzybkiSmsAdapter extends AbstractAdapter
         if (empty($token)) {
             throw new ConfigurationException(__CLASS__ . ' is not configured properly. Please set "token" parameter properly.');
         }
-        return Client::builder()->setSecurity($token)->build();
+        return Client::builder()
+            ->setSecurity($token)
+            ->setRetryConfig(new RetryConfigBackoff(maxElapsedTimeMs: self::RETRY_MAX_ELAPSED_MS))
+            ->build();
     }
 
 }

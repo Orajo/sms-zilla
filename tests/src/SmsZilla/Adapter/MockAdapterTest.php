@@ -60,7 +60,7 @@ class MockAdapterTest extends \PHPUnit\Framework\TestCase
      * @covers \SmsZilla\Adapter\AbstractAdapter::getParams()
      */
     public function testGetParam() {
-        $this->expectExceptionMessage("Paramater name must be not empty string");
+        $this->expectExceptionMessage("Parameter name must be not empty string");
         $this->expectException(\InvalidArgumentException::class);
         $this->object->getParam('');
     }
@@ -79,8 +79,8 @@ class MockAdapterTest extends \PHPUnit\Framework\TestCase
      * @covers \SmsZilla\Adapter\AbstractAdapter::getParams()
      */
     public function testSetParam() {
-        $this->expectExceptionMessage('Parameter $params must be an array.');
-        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage("Parameter \"0\" doesn't exists");
+        $this->expectException(\SmsZilla\ConfigurationException::class);
         $this->object->setParams(['no_param']);
     }
 

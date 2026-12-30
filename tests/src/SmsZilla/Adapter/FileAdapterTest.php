@@ -67,7 +67,7 @@ class FileAdapterTest extends \PHPUnit\Framework\TestCase
         $message = new \SmsZilla\SmsMessageModel();
         $message->setText($this->config['message']);
         $message->addRecipient($this->config['phones'][0]);
-        $this->assertFileNotExists(__DIR__ . DIRECTORY_SEPARATOR . $this->config['phones'][0] . \SmsZilla\Adapter\FileAdapter::FILE_EXT);
+        $this->assertFileDoesNotExist(__DIR__ . DIRECTORY_SEPARATOR . $this->config['phones'][0] . \SmsZilla\Adapter\FileAdapter::FILE_EXT);
         $message->addRecipient($this->config['phones'][1]);
         $this->object->send($message);
         $this->assertFileExists(__DIR__ . DIRECTORY_SEPARATOR . $this->config['phones'][0] . \SmsZilla\Adapter\FileAdapter::FILE_EXT);

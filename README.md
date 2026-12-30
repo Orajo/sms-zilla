@@ -48,11 +48,11 @@ $smsSender = new SmsZilla\SmsSender(new SmsZilla\Adapter\MockAdapter());
 // others must be given with + (plus) sign and country code
 // adding one recipient
 $smsSender->setRecipient('605123456');
-// adding more recipients (with and without country code)
+// Set many recipients (with and without country code)
 $smsSender->setRecipient(['511654321', '48511654987', '+41751654987']);
 
-// Add recipient from other then default country.
-// If region is changed then country code (+41) can be ommited.
+// Set recipient from other than default country.
+// If region is changed then country code (+41) can be omitted.
 $smsSender->getValidator()->setDefaultRegion('CH');
 $smsSender->setRecipient('987654321');
 
